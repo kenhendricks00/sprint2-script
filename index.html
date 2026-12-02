@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1116">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Sprint 2 demo script</title>
+  <style>
+    :root {
+      --bg: #0e1116;
+      --bg-raised: #171b22;
+      --bg-card: #1c212b;
+      --line: #2c3340;
+      --text: #f3f1ea;
+      --muted: #b8b4aa;
+      --kenneth: #f0c15a;
+      --kenneth-ink: #1a1408;
+      --trey: #3ecfb2;
+      --trey-ink: #04221c;
+      --demo: #8bb4ff;
+      --demo-ink: #0b1730;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --sticky: 7.25rem;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 3rem;
+    }
+
+    a { color: var(--demo); }
+    a:hover { text-decoration-thickness: 2px; }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(14, 17, 22, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 0.55rem 0.75rem 0.5rem;
+      padding-top: max(0.55rem, env(safe-area-inset-top));
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .filters {
+      display: flex;
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.15rem;
+      flex-shrink: 0;
+    }
+
+    .filters button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      min-height: 2.4rem;
+      cursor: pointer;
+    }
+
+    .filters button[aria-pressed="true"] {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .jumps {
+      display: flex;
+      gap: 0.28rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 0.45rem;
+      padding-bottom: 0.15rem;
+      scrollbar-width: none;
+    }
+    .jumps::-webkit-scrollbar { display: none; }
+
+    .jumps a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.32rem 0.52rem;
+      font-size: 0.8rem;
+      font-weight: 650;
+      min-height: 2.15rem;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .jumps a.dim { opacity: 0.35; }
+
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 1.1rem 0.9rem 2rem;
+    }
+
+    .intro h1 {
+      font-size: 1.7rem;
+      line-height: 1.2;
+      margin: 0 0 0.4rem;
+      letter-spacing: -0.03em;
+    }
+
+    .intro p {
+      margin: 0.35rem 0;
+      color: var(--muted);
+    }
+
+    .intro .who { color: var(--text); font-size: 1.05rem; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: 1.1rem 1rem 1rem;
+      margin: 0.9rem 0;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--sticky) + 0.5rem);
+    }
+
+    body.filter-kenneth .card[data-speaker="trey"],
+    body.filter-trey .card[data-speaker="kenneth"] {
+      display: none;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .num {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 750;
+    }
+
+    .badge.kenneth { background: var(--kenneth); color: var(--kenneth-ink); }
+    .badge.trey { background: var(--trey); color: var(--trey-ink); }
+    .badge.both { background: var(--demo); color: var(--demo-ink); }
+
+    .time {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .card h2 {
+      margin: 0 0 0.7rem;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .points {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+
+    .points li {
+      margin: 0.4rem 0;
+      padding-left: 0.15rem;
+    }
+
+    .script {
+      margin-top: 0.85rem;
+      border-top: 1px solid var(--line);
+      padding-top: 0.35rem;
+    }
+
+    .script summary {
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0.55rem 0;
+      color: var(--muted);
+      list-style: none;
+    }
+
+    .script summary::-webkit-details-marker { display: none; }
+    .script summary::before {
+      content: "Show ";
+    }
+    .script[open] summary::before {
+      content: "Hide ";
+    }
+
+    .script p {
+      margin: 0.65rem 0;
+    }
+
+    .cta {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--demo);
+      color: var(--demo-ink);
+      font-weight: 800;
+      border-radius: 0.8rem;
+      padding: 0.85rem 1rem;
+      margin: 0.85rem 0 0.4rem;
+      font-size: 1.1rem;
+    }
+
+    .foot {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 1.5rem;
+    }
+
+    .foot details { margin-top: 0.6rem; }
+    .foot summary { cursor: pointer; font-weight: 650; }
+    .foot p { margin: 0.5rem 0; }
+
+    @media (min-width: 640px) {
+      body { font-size: 1.125rem; }
+      .card h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <div class="brand">Sprint 2 script</div>
+      <div class="filters" role="group" aria-label="Show slides by speaker">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="kenneth" aria-pressed="false">Kenneth</button>
+        <button type="button" data-filter="trey" aria-pressed="false">Trey</button>
+      </div>
+    </div>
+    <nav class="jumps" aria-label="Jump to slide">
+      <a href="#s1" data-jump="kenneth">S1</a>
+      <a href="#s2" data-jump="kenneth">S2</a>
+      <a href="#s3" data-jump="kenneth">S3</a>
+      <a href="#s4" data-jump="trey">S4</a>
+      <a href="#s5" data-jump="trey">S5</a>
+      <a href="#demo" data-jump="both">Demo</a>
+      <a href="#s6" data-jump="trey">S6</a>
+      <a href="#s7" data-jump="trey">S7</a>
+      <a href="#s8" data-jump="kenneth">S8</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Fortune Tellers</h1>
+      <p class="who">CSC 381 Sprint 2 demo &middot; Wednesday, December 2, 2026</p>
+      <p>Kenneth Hendricks and Trajan (Trey) Womack. Mohamad Ghazia is out sick today.</p>
+      <p>Kenneth opens and closes. Trey takes the middle. After slide 5, switch to the live game, then come back for slides 6 to 8.</p>
+    </section>
+
+    <article class="card" id="s1" data-speaker="kenneth">
+      <div class="meta">
+        <span class="num">Slide 1</span>
+        <span class="badge kenneth">Kenneth</span>
+        <span class="time">About 30 seconds</span>
+      </div>
+      <h2>Fortune Tellers</h2>
+      <ul class="points">
+        <li>Introduce the Fortune Tellers. Kenneth and Trajan are here.</li>
+        <li>Mohamad is out sick today, so they will cover his part too.</li>
+        <li>Wheel of Fortune for three players sharing one computer, built with plain JavaScript and Three.js for the wheel.</li>
+        <li>Sprint 1 was a single round. Sprint 2 adds toss-ups, four rounds, picking a winner, and the bonus round.</li>
+        <li>Kenneth starts, then hands it over to Trajan.</li>
+      </ul>
+      <details class="script">
+        <summary>full script</summary>
+        <p>Hi, we're the Fortune Tellers. I'm Kenneth, and this is Trajan. Mohamad is out sick today, so Trajan and I are going to cover his part too.</p>
+        <p>This is our Sprint 2 demo for CSC 381. Our project is Wheel of Fortune for three players sharing one computer. It's built with plain JavaScript, and we use Three.js for the wheel.</p>
+        <p>In Sprint 1 we got a single round working. Sprint 2 turned it into a full game. We've got toss-ups, four rounds, picking a winner, and the bonus round.</p>
+        <p>I'll start us off, and then I'll hand it over to Trajan.</p>
+      </details>
+    </article>
+
+    <article class="card" id="s2" data-speaker="kenneth">
+      <div class="meta">
+        <span class="num">Slide 2</span>
+        <span class="badge kenneth">Kenneth</span>
+        <span class="time">About 45 seconds</span>
+      </div>
+      <h2>Sprint 2 plan</h2>
+      <ul class="points">
+        <li>10 stories worth 37 points.</li>
+        <li>Kenneth had 17 points: the toss-up with its timer, and most of the bonus setup (category, secret prize, bonus clue, and the 30 second timer).</li>
+        <li>Mohamad had 14 points: running the rounds, deciding the winner with the tie-breaker and consolation, and showing RSTLNE in the bonus puzzle.</li>
+        <li>Trajan had 6 points: picking the bonus letters and checking if the bonus answer is right.</li>
+        <li>On November 3 they tested all 10 together in one local build, from the first toss-up through the bonus round.</li>
+      </ul>
+      <details class="script">
+        <summary>full script</summary>
+        <p>Our Sprint 2 plan was 10 stories worth 37 points.</p>
+        <p>I had 17 points. That was the toss-up with its timer, and most of the bonus setup: picking the category, the secret prize, the bonus clue, and the 30 second timer.</p>
+        <p>Mohamad had 14 points: running the rounds, deciding the winner with the tie-breaker and consolation, and showing RSTLNE in the bonus puzzle.</p>
+        <p>Trajan had 6 points: picking the bonus letters and checking if the bonus answer is right.</p>
+        <p>On November 3 we tested all 10 together in one local build, so you can play a full game from the first toss-up all the way through the bonus round.</p>
+      </details>
+    </article>
+
+    <article class="card" id="s3" data-speaker="kenneth">
+      <div class="meta">
+        <span class="num">Slide 3</span>
+        <span class="badge kenneth">Kenneth</span>
+        <span class="time">About 60 seconds</span>
+      </div>
+      <h2>Toss-ups and rounds</h2>
+      <ul class="points">
+        <li>Four rounds now, and every one starts with a toss-up.</li>
+        <li>The toss-up is worth $1000 times the round number, so $1000 in round 1, up to $4000 in round 4.</li>
+        <li>Left screenshot: the start screen, click Start Toss-Up when everyone is ready. Right: Player 2 buzzed in on a $1000 toss-up and types the answer.</li>
+        <li>Whoever solves it starts the round. If nobody does, the starter rotates: Player 1 in round 1, Player 2 in round 2, and so on.</li>
+        <li>Mohamad built the round control. Kenneth built the toss-up timer.</li>
+        <li>Hand off to Trajan for how they pick the winner and how the bonus round works.</li>
+      </ul>
+      <details class="script">
+        <summary>full script</summary>
+        <p>In Sprint 1 a round just started. Now there are four rounds, and every one starts with a toss-up.</p>
+        <p>The toss-up is worth $1000 times the round number, so $1000 in round 1, up to $4000 in round 4.</p>
+        <p>The left screenshot is the start screen. It tells players to click Start Toss-Up when everyone is ready.</p>
+        <p>The toss-up runs on a timer, and any player can buzz in. On the right, Player 2 buzzed in on a $1000 toss-up and gets to type the answer.</p>
+        <p>Whoever solves it starts the round. If nobody does, the starter rotates: Player 1 in round 1, Player 2 in round 2, and so on.</p>
+        <p>Mohamad built the round control, and I built the toss-up timer.</p>
+        <p>I'll hand it over to Trajan for how we pick the winner and how the bonus round works.</p>
+      </details>
+    </article>
+
+    <article class="card" id="s4" data-speaker="trey">
+      <div class="meta">
+        <span class="num">Slide 4</span>
+        <span class="badge trey">Trey</span>
+        <span class="time">About 60 seconds</span>
+      </div>
+      <h2>Winner, tie-breaker and consolation</h2>
+      <ul class="points">
+        <li>After round 4 the game picks a winner. That is story 15, which Mohamad built.</li>
+        <li>The player with the most banked money wins and goes to the bonus round.</li>
+        <li>A tie for first is a $1000 toss-up, and only the tied players can buzz in.</li>
+        <li>Everyone who did not win gets a flat $1000 consolation on its own line. It is never added to their bank, so it cannot change who won.</li>
+        <li>Test screenshot: SCHOOL TEACHER. Player 1 wins with $4000. Players 2 and 3 both have $3000 plus Consolation: $1000.</li>
+      </ul>
+      <details class="script">
+        <summary>full script</summary>
+        <p>Thanks Kenneth. After round 4 the game has to pick a winner, and that's story 15, which Mohamad built.</p>
+        <p>Whoever has the most banked money wins and moves on to the bonus round.</p>
+        <p>If two players tie for first, there's one more toss-up worth $1000, and only the tied players can buzz in.</p>
+        <p>Everyone who didn't win gets a flat $1000 consolation. It shows on its own line and never gets added to their bank, so it can't change who won.</p>
+        <p>In this screenshot from our test build, the puzzle was SCHOOL TEACHER. Player 1 wins with $4000, and Players 2 and 3 both have $3000 plus Consolation: $1000.</p>
+      </details>
+    </article>
+
+    <article class="card" id="s5" data-speaker="trey">
+      <div class="meta">
+        <span class="num">Slide 5</span>
+        <span class="badge trey">Trey</span>
+        <span class="time">About 60 seconds</span>
+      </div>
+      <h2>Bonus round</h2>
+      <ul class="points">
+        <li>Kenneth built most of the setup, Trey built the letter picks and checking the answer, and Mohamad built the RSTLNE reveal.</li>
+        <li>The winner picks one of three categories, like in the left shot. That shot was a bonus-only test, so the banks there are $0.</li>
+        <li>A prize is picked at random from 24 and kept secret until the end.</li>
+        <li>R, S, T, L, N, and E are revealed for free. The winner then picks 3 more consonants and 1 vowel that are not already showing.</li>
+        <li>They have 30 seconds to type the answer. Top right is FLYING _ _ ITE, with 30 seconds on the clock. Bottom right, Player 1 solved FLYING A KITE with 20 seconds left and won a $6000 home theater system, for $13000 total. If time runs out, the prize is not won.</li>
+        <li>Then switch to the live site and show it. It is at wof.ken.tools.</li>
+      </ul>
+      <details class="script">
+        <summary>full script</summary>
+        <p>The winner then plays the bonus round. Kenneth built most of the setup, I built the letter picks and checking the answer, and Mohamad built the RSTLNE reveal.</p>
+        <p>First the winner picks one of three categories, like in the left shot. That one was a bonus-only test, so the banks there are $0.</p>
+        <p>Then the game picks a prize at random from 24 and keeps it secret until the end.</p>
+        <p>R, S, T, L, N, and E are revealed for free, and the winner picks 3 more consonants and 1 vowel that aren't already showing.</p>
+        <p>Then they have 30 seconds to type the answer. Top right is FLYING _ _ ITE, with 30 seconds on the clock.</p>
+        <p>Bottom right, Player 1 solved FLYING A KITE with 20 seconds left and won a $6000 home theater system, for $13000 total. If time runs out, the prize isn't won.</p>
+        <p>Alright, that's the full game. We're going to switch over to the live site and show you. It's at wof.ken.tools.</p>
+      </details>
+    </article>
+
+    <article class="card" id="demo" data-speaker="both">
+      <div class="meta">
+        <span class="num">Live demo</span>
+        <span class="badge both">Either of you</span>
+        <span class="time">No slide</span>
+      </div>
+      <h2>Switch to the live game</h2>
+      <ul class="points">
+        <li>Either Kenneth or Trey can drive.</li>
+        <li>You do not need to play a full four-round game.</li>
+        <li>A short pass is enough: start a toss-up, have someone buzz in and type an answer, then start the round, spin, and guess a letter.</li>
+        <li>If you have more time, buy a vowel or try a solve.</li>
+        <li>Come back to the slides after that. Trey picks up at slide 6.</li>
+      </ul>
+      <a class="cta" href="https://wof.ken.tools" target="_blank" rel="noopener">Open wof.ken.tools</a>
+      <details class="script">
+        <summary>full script</summary>
+        <p>Either Kenneth or Trey can drive. Open https://wof.ken.tools.</p>
+        <p>You do not need to play a full four-round game. A short pass is enough: start a toss-up, have someone buzz in and type an answer, then start the round, spin, and guess a letter. If you have more time, buy a vowel or try a solve. Come back to the slides after that.</p>
+        <p>Then Trey picks up at slide 6.</p>
+      </details>
+    </article>
+
+    <article class="card" id="s6" data-speaker="trey">
+      <div class="meta">
+        <span class="num">Slide 6</span>
+        <span class="badge trey">Trey</span>
+        <span class="time">About 60 seconds</span>
+      </div>
+      <h2>Status, problems and fixes</h2>
+      <ul class="points">
+        <li>All 10 Sprint 2 stories are done, 37 points, and they were tested together on November 3.</li>
+        <li>Stories 1, 22, and 24 were left out of this sprint and have not been started. Those are ads, oral guessing, and all-time standings.</li>
+        <li>After the last demo, Trello and GitHub were not showing progress well. Trello is updated, with the 10 stories in Sprint 2 - Done and the rest in the Backlog.</li>
+        <li>The Sprint 2 code is on GitHub main now, so the repo matches what they are showing today.</li>
+        <li>The first consolation rule only paid players with less than $1000 in the bank, so it usually paid nobody. It is now a flat $1000 on its own line, so you can see it and it does not change who won.</li>
+      </ul>
+      <details class="script">
+        <summary>full script</summary>
+        <p>Okay, here's where we stand.</p>
+        <p>All 10 Sprint 2 stories are done, 37 points, and we tested them together on November 3.</p>
+        <p>Stories 1, 22, and 24 were left out of this sprint and haven't been started. Those are ads, oral guessing, and all-time standings.</p>
+        <p>After the last demo you told us our Trello and GitHub weren't showing our progress well. Trello is updated, with the 10 stories in Sprint 2 - Done and the rest in the Backlog.</p>
+        <p>Our Sprint 2 code is also on GitHub main now, so the repo matches what we're showing today.</p>
+        <p>One problem we hit: our first consolation rule only paid players with less than $1000 in the bank, so it usually paid nobody. We changed it to a flat $1000 on its own line, so you can see it and it doesn't change who won.</p>
+      </details>
+    </article>
+
+    <article class="card" id="s7" data-speaker="trey">
+      <div class="meta">
+        <span class="num">Slide 7</span>
+        <span class="badge trey">Trey</span>
+        <span class="time">About 45 seconds</span>
+      </div>
+      <h2>More from our test runs</h2>
+      <ul class="points">
+        <li>More screenshots from the Sprint 2 test runs, to show the edge cases.</li>
+        <li>Left: Players 1 and 2 tied at $5000 after round 4, so the game ran a $1000 tie-breaker toss-up, and only those two could buzz in.</li>
+        <li>Middle: Player 2 won the tie-breaker and the game with $6000. Player 1 at $5000 and Player 3 at $0 each show Consolation: $1000 on their own line.</li>
+        <li>Right: time ran out. The puzzle was BETTER LATE THAN NEVER, the jet ski worth $10000 was not won, and the final total stayed at $2000.</li>
+        <li>Hand back to Kenneth for what's left and questions.</li>
+      </ul>
+      <details class="script">
+        <summary>full script</summary>
+        <p>Here are a few more screenshots from our Sprint 2 test runs, so you can see the edge cases.</p>
+        <p>On the left, Players 1 and 2 tied at $5000 after round 4, so the game ran a $1000 tie-breaker toss-up, and only those two could buzz in.</p>
+        <p>In the middle, Player 2 won the tie-breaker and the game with $6000. Player 1 at $5000 and Player 3 at $0 each show Consolation: $1000 on their own line.</p>
+        <p>On the right is a bonus round where time ran out. The puzzle was BETTER LATE THAN NEVER, the jet ski worth $10000 wasn't won, and the final total stayed at $2000.</p>
+        <p>I'll hand it back to Kenneth for what's left and questions.</p>
+      </details>
+    </article>
+
+    <article class="card" id="s8" data-speaker="kenneth">
+      <div class="meta">
+        <span class="num">Slide 8</span>
+        <span class="badge kenneth">Kenneth</span>
+        <span class="time">About 45 seconds, then questions</span>
+      </div>
+      <h2>Leftover work and questions</h2>
+      <ul class="points">
+        <li>That is everything planned for Sprint 2. What's left is in the Trello Backlog and has not been started.</li>
+        <li>Story 1 is ads, which is Kenneth's. Story 22 is oral guessing, which is Trajan's. Story 24 is all-time standings, which is Mohamad's.</li>
+        <li>Story 25, the round 2 mystery wedges, is also in the Backlog. It was not part of Sprint 2.</li>
+        <li>The Sprint 2 code is already on GitHub main, and Trello is up to date.</li>
+        <li>Thanks for listening. Ask for questions.</li>
+      </ul>
+      <details class="script">
+        <summary>full script</summary>
+        <p>That's everything we planned for Sprint 2. What's left is in our Trello Backlog and hasn't been started.</p>
+        <p>Story 1 is ads, which is mine. Story 22 is oral guessing, which is Trajan's. Story 24 is all-time standings, which is Mohamad's.</p>
+        <p>Story 25, the round 2 mystery wedges, is also sitting in the Backlog. It wasn't part of Sprint 2.</p>
+        <p>The Sprint 2 code is already on GitHub main, and Trello is up to date.</p>
+        <p>Thanks for listening. Do you have any questions?</p>
+      </details>
+    </article>
+
+    <footer class="foot">
+      <details>
+        <summary>Notes about the deck</summary>
+        <p>Slides 6 and 8 still say the Sprint 2 code has not been pushed and that main still has Sprint 1. That was true when the deck was made. As of last night the Sprint 2 code is on GitHub main, so this script says that instead. You do not need to read the old "still to do: push" line on slide 8. Also ignore the November 24 date and the old "Kenneth, then Trajan, then Mohamad" order on slide 1.</p>
+      </details>
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll(".filters button");
+    const jumps = document.querySelectorAll(".jumps a");
+
+    function applyFilter(name) {
+      document.body.classList.remove("filter-kenneth", "filter-trey");
+      if (name === "kenneth") document.body.classList.add("filter-kenneth");
+      if (name === "trey") document.body.classList.add("filter-trey");
+      buttons.forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.filter === name ? "true" : "false");
+      });
+      jumps.forEach((link) => {
+        const who = link.dataset.jump;
+        const hide = (name === "kenneth" && who === "trey") || (name === "trey" && who === "kenneth");
+        link.classList.toggle("dim", hide);
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+    });
+  </script>
+</body>
+</html>
