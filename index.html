@@ -236,6 +236,48 @@
       margin: 0.65rem 0;
     }
 
+
+    .slide {
+      margin-top: 0.85rem;
+      border-top: 1px solid var(--line);
+      padding-top: 0.35rem;
+    }
+
+    .slide summary {
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0.55rem 0;
+      color: var(--muted);
+      list-style: none;
+    }
+
+    .slide summary::-webkit-details-marker { display: none; }
+
+    .slide a {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .slide img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0.7rem;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .slide .hint {
+      display: block;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 0.4rem 0 0.2rem;
+    }
+
+
     .cta {
       display: block;
       text-align: center;
@@ -310,6 +352,13 @@
         <li>Sprint 1 was a single round. Sprint 2 adds toss-ups, four rounds, picking a winner, and the bonus round.</li>
         <li>Kenneth starts, then hands it over to Trajan.</li>
       </ul>
+      <details class="slide">
+        <summary>View slide</summary>
+        <a href="slides/slide-1.webp" target="_blank" rel="noopener">
+          <img src="slides/slide-1.webp" alt="Slide 1: Fortune Tellers" width="1280" height="720" loading="lazy">
+          <span class="hint">Tap to open full size</span>
+        </a>
+      </details>
       <details class="script">
         <summary>full script</summary>
         <p>Hi, we're the Fortune Tellers. I'm Kenneth, and this is Trajan. Mohamad is out sick today, so Trajan and I are going to cover his part too.</p>
@@ -333,6 +382,13 @@
         <li>Trajan had 6 points: picking the bonus letters and checking if the bonus answer is right.</li>
         <li>On November 3 they tested all 10 together in one local build, from the first toss-up through the bonus round.</li>
       </ul>
+      <details class="slide">
+        <summary>View slide</summary>
+        <a href="slides/slide-2.webp" target="_blank" rel="noopener">
+          <img src="slides/slide-2.webp" alt="Slide 2: Sprint 2 plan" width="1280" height="720" loading="lazy">
+          <span class="hint">Tap to open full size</span>
+        </a>
+      </details>
       <details class="script">
         <summary>full script</summary>
         <p>Our Sprint 2 plan was 10 stories worth 37 points.</p>
@@ -358,6 +414,13 @@
         <li>Mohamad built the round control. Kenneth built the toss-up timer.</li>
         <li>Hand off to Trajan for how they pick the winner and how the bonus round works.</li>
       </ul>
+      <details class="slide">
+        <summary>View slide</summary>
+        <a href="slides/slide-3.webp" target="_blank" rel="noopener">
+          <img src="slides/slide-3.webp" alt="Slide 3: Toss-ups and rounds" width="1280" height="720" loading="lazy">
+          <span class="hint">Tap to open full size</span>
+        </a>
+      </details>
       <details class="script">
         <summary>full script</summary>
         <p>In Sprint 1 a round just started. Now there are four rounds, and every one starts with a toss-up.</p>
@@ -384,6 +447,13 @@
         <li>Everyone who did not win gets a flat $1000 consolation on its own line. It is never added to their bank, so it cannot change who won.</li>
         <li>Test screenshot: SCHOOL TEACHER. Player 1 wins with $4000. Players 2 and 3 both have $3000 plus Consolation: $1000.</li>
       </ul>
+      <details class="slide">
+        <summary>View slide</summary>
+        <a href="slides/slide-4.webp" target="_blank" rel="noopener">
+          <img src="slides/slide-4.webp" alt="Slide 4: Winner, tie-breaker and consolation" width="1280" height="720" loading="lazy">
+          <span class="hint">Tap to open full size</span>
+        </a>
+      </details>
       <details class="script">
         <summary>full script</summary>
         <p>Thanks Kenneth. After round 4 the game has to pick a winner, and that's story 15, which Mohamad built.</p>
@@ -409,6 +479,13 @@
         <li>They have 30 seconds to type the answer. Top right is FLYING _ _ ITE, with 30 seconds on the clock. Bottom right, Player 1 solved FLYING A KITE with 20 seconds left and won a $6000 home theater system, for $13000 total. If time runs out, the prize is not won.</li>
         <li>Then switch to the live site and show it. It is at wof.ken.tools.</li>
       </ul>
+      <details class="slide">
+        <summary>View slide</summary>
+        <a href="slides/slide-5.webp" target="_blank" rel="noopener">
+          <img src="slides/slide-5.webp" alt="Slide 5: Bonus round" width="1280" height="720" loading="lazy">
+          <span class="hint">Tap to open full size</span>
+        </a>
+      </details>
       <details class="script">
         <summary>full script</summary>
         <p>The winner then plays the bonus round. Kenneth built most of the setup, I built the letter picks and checking the answer, and Mohamad built the RSTLNE reveal.</p>
@@ -458,6 +535,13 @@
         <li>The Sprint 2 code is on GitHub main now, so the repo matches what they are showing today.</li>
         <li>The first consolation rule only paid players with less than $1000 in the bank, so it usually paid nobody. It is now a flat $1000 on its own line, so you can see it and it does not change who won.</li>
       </ul>
+      <details class="slide">
+        <summary>View slide</summary>
+        <a href="slides/slide-6.webp" target="_blank" rel="noopener">
+          <img src="slides/slide-6.webp" alt="Slide 6: Status, problems and fixes" width="1280" height="720" loading="lazy">
+          <span class="hint">Tap to open full size</span>
+        </a>
+      </details>
       <details class="script">
         <summary>full script</summary>
         <p>Okay, here's where we stand.</p>
@@ -483,6 +567,13 @@
         <li>Right: time ran out. The puzzle was BETTER LATE THAN NEVER, the jet ski worth $10000 was not won, and the final total stayed at $2000.</li>
         <li>Hand back to Kenneth for what's left and questions.</li>
       </ul>
+      <details class="slide">
+        <summary>View slide</summary>
+        <a href="slides/slide-7.webp" target="_blank" rel="noopener">
+          <img src="slides/slide-7.webp" alt="Slide 7: More from our test runs" width="1280" height="720" loading="lazy">
+          <span class="hint">Tap to open full size</span>
+        </a>
+      </details>
       <details class="script">
         <summary>full script</summary>
         <p>Here are a few more screenshots from our Sprint 2 test runs, so you can see the edge cases.</p>
@@ -507,6 +598,13 @@
         <li>The Sprint 2 code is already on GitHub main, and Trello is up to date.</li>
         <li>Thanks for listening. Ask for questions.</li>
       </ul>
+      <details class="slide">
+        <summary>View slide</summary>
+        <a href="slides/slide-8.webp" target="_blank" rel="noopener">
+          <img src="slides/slide-8.webp" alt="Slide 8: Leftover work and questions" width="1280" height="720" loading="lazy">
+          <span class="hint">Tap to open full size</span>
+        </a>
+      </details>
       <details class="script">
         <summary>full script</summary>
         <p>That's everything we planned for Sprint 2. What's left is in our Trello Backlog and hasn't been started.</p>
